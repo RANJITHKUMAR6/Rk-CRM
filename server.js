@@ -1269,4 +1269,5 @@ app.delete("/api/mail/:id", authenticateToken, async (req, res) => {
 });
 
 const PORT = process.env.PORT || 5002;
+require("./demoSeed")({ User, Employee, Department, Project, Asset, Attendance, Payslip, LeaveRequest, Deal, Mail });
 app.listen(PORT, () => console.log(`HR server running on port ${PORT}`));

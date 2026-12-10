@@ -234,6 +234,25 @@ input:focus, select:focus {
           <input type="password" id="loginPassword" placeholder="••••••••" required />
         </div>
         <button type="submit" class="btn-submit">Sign In to Workspace →</button>
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); text-align: center;">
+  <p style="font-size: 13px; margin-bottom: 8px; opacity: 0.85;">Recruiter Quick Demo (Read-Only):</p>
+  <div style="display: flex; gap: 8px; justify-content: center;">
+    <button type="button" onclick="fillDemo('demo.hr@rk-crm.com', 'Demo@1234')" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #38bdf8; background: rgba(56,189,248,0.15); color: inherit; cursor: pointer; font-size: 13px;">
+      Fill HR Admin
+    </button>
+    <button type="button" onclick="fillDemo('demo.employee@rk-crm.com', 'Demo@1234')" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #34d399; background: rgba(52,211,153,0.15); color: inherit; cursor: pointer; font-size: 13px;">
+      Fill Employee
+    </button>
+  </div>
+</div>
+<script>
+  function fillDemo(email, pass) {
+    const emailInput = document.querySelector('input[type="email"], #email, #loginEmail');
+    const passInput = document.querySelector('input[type="password"], #password, #loginPassword');
+    if (emailInput) emailInput.value = email;
+    if (passInput) passInput.value = pass;
+  }
+       </script>
       </form>
     </div>
 
