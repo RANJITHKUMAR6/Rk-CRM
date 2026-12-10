@@ -3,290 +3,530 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Enterprise ERP Portal — Secure Access</title>
+<title>RK-CRM — Enterprise HR, Payroll & ERP Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+:root {
+  /* 3-Tier Surface System */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+
+  /* Crisp Borders */
+  --border-light: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Typography Hierarchy */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Single Brand Accent */
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef2ff;
+
+  /* Semantic Status Colors */
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --warning-bg: #fef3c7;
+  --warning-text: #92400e;
+  --danger-bg: #fee2e2;
+  --danger-text: #991b1b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
 
 body {
   min-height: 100vh;
-  background: #090d16;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Left Column: Clean White Auth Form */
+.auth-panel {
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 32px;
+  border-right: 1px solid var(--border-light);
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  overflow: hidden;
-  position: relative;
+  color: #ffffff;
 }
 
-/* Ambient Floating Mesh Glow Orbs Background */
-.bg-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.55;
-  animation: floatOrb 14s infinite alternate ease-in-out;
-  pointer-events: none;
-}
-.orb-1 {
-  width: 450px; height: 450px;
-  background: radial-gradient(circle, #6366f1 0%, #4f46e5 100%);
-  top: -120px; left: -120px;
-}
-.orb-2 {
-  width: 500px; height: 500px;
-  background: radial-gradient(circle, #ec4899 0%, #8b5cf6 100%);
-  bottom: -150px; right: -120px;
-  animation-delay: -7s;
-}
-.orb-3 {
-  width: 350px; height: 350px;
-  background: radial-gradient(circle, #06b6d4 0%, #10b981 100%);
-  top: 35%; left: 65%;
-  animation-delay: -3.5s;
+.brand-mark svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
 }
 
-@keyframes floatOrb {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(50px, 35px) scale(1.08); }
-  100% { transform: translate(-40px, 60px) scale(0.92); }
-}
-
-/* Floating Glass Window Container */
-.window-frame {
-  width: 100%;
-  max-width: 440px;
-  background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.92));
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 24px;
-  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.7), 0 0 50px rgba(99, 102, 241, 0.22);
-  overflow: hidden;
-  position: relative;
-  z-index: 10;
-  animation: windowPop 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes windowPop {
-  0% { opacity: 0; transform: translateY(35px) scale(0.94); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-/* Window Header Bar */
-.window-header {
-  background: rgba(15, 23, 42, 0.75);
-  padding: 16px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-.window-controls { display: flex; gap: 8px; }
-.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; transition: transform 0.2s ease; }
-.dot:hover { transform: scale(1.2); }
-.dot-red { background: #ff5f56; box-shadow: 0 0 8px rgba(255,95,86,0.7); }
-.dot-yellow { background: #ffbd2e; box-shadow: 0 0 8px rgba(255,189,46,0.7); }
-.dot-green { background: #27c93f; box-shadow: 0 0 8px rgba(39,201,63,0.7); }
-
-.window-title {
-  color: #94a3b8;
-  font-size: 12px;
+.brand-name {
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
 }
 
-/* Window Body */
-.window-body { padding: 34px 30px; }
+.brand-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: auto;
+}
 
-/* Interactive Tab Switcher */
+.auth-heading {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.auth-subheading {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* Tab Switcher */
 .tab-switcher {
   display: flex;
-  background: rgba(15, 23, 42, 0.65);
-  border-radius: 14px;
-  padding: 5px;
-  margin-bottom: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-}
-.tab-btn {
-  flex: 1;
-  padding: 11px;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 700;
-  color: #94a3b8;
-  border: none;
-  background: transparent;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.tab-btn.active {
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
-  color: #ffffff;
-  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.45);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 22px;
 }
 
-/* Form Styling */
-.form-group { margin-bottom: 20px; }
+.tab-btn {
+  flex: 1;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.tab-btn.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+/* Forms & Inputs */
+.form-group {
+  margin-bottom: 16px;
+}
+
 .form-group label {
   display: block;
-  font-size: 11px;
-  font-weight: 700;
-  color: #cbd5e1;
-  margin-bottom: 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
 }
 
 input, select {
   width: 100%;
-  padding: 13px 16px;
-  background: rgba(15, 23, 42, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  color: #f8fafc;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 9px 12px;
   font-size: 14px;
-  outline: none;
-  transition: all 0.3s ease;
+  color: var(--text-primary);
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
-input::placeholder { color: #64748b; }
-select option { background: #0f172a; color: #f8fafc; }
+
+input::placeholder {
+  color: var(--text-muted);
+}
 
 input:focus, select:focus {
-  border-color: #6366f1;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
-  background: rgba(15, 23, 42, 0.95);
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* Action Button */
-.btn-submit {
+.btn-primary {
   width: 100%;
-  padding: 14px;
-  margin-top: 10px;
-  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-  background-size: 200% auto;
-  color: white;
+  background: var(--accent);
+  color: #ffffff;
   border: none;
-  border-radius: 12px;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-weight: 500;
   font-size: 14px;
-  font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
-  transition: all 0.4s ease;
+  margin-top: 4px;
+  transition: background-color 0.15s;
 }
-.btn-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(168, 85, 247, 0.55);
-  background-position: right center;
+
+.btn-primary:hover {
+  background: var(--accent-hover);
 }
-.btn-submit:active { transform: translateY(0); }
+
+/* Recruiter Demo Box */
+.demo-box {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-light);
+}
+
+.demo-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.demo-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-demo {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.btn-demo:hover {
+  background: var(--bg-subtle);
+  border-color: #94a3b8;
+}
+
+.demo-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
 
 /* Message Notification */
 #message {
   text-align: center;
   font-size: 13px;
-  margin-top: 18px;
-  padding: 10px;
-  border-radius: 10px;
-  font-weight: 600;
-  transition: all 0.3s ease;
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  display: none;
 }
 
-.hidden { display: none !important; }
+#message:not(:empty) {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Right Column: Deep Slate Enterprise Brand Panel */
+.brand-panel {
+  background: #0f172a;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 56px;
+}
+
+.brand-panel-inner {
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.panel-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a5b4fc;
+  background: rgba(79, 70, 229, 0.2);
+  border: 1px solid rgba(165, 180, 252, 0.25);
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.panel-headline {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.panel-desc {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #94a3b8;
+  margin-bottom: 36px;
+}
+
+.feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+.feature-bullet {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.feature-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+
+.feature-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #94a3b8;
+}
+
+.panel-footer {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid #1e293b;
+  font-size: 12px;
+  color: #64748b;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .split-layout {
+    grid-template-columns: 1fr;
+  }
+  .auth-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+    padding: 36px 20px;
+  }
+  .brand-panel {
+    padding: 40px 24px;
+  }
+}
 </style>
 </head>
 <body>
 
-<div class="bg-orb orb-1"></div>
-<div class="bg-orb orb-2"></div>
-<div class="bg-orb orb-3"></div>
-
-<!-- Floating Glass Window -->
-<div class="window-frame">
-  <div class="window-header">
-    <div class="window-controls">
-      <span class="dot dot-red"></span>
-      <span class="dot dot-yellow"></span>
-      <span class="dot dot-green"></span>
-    </div>
-    <div class="window-title">Enterprise ERP & CRM Portal</div>
-  </div>
-
-  <div class="window-body">
-    <div class="tab-switcher">
-      <button class="tab-btn active" id="tabLogin">Sign In</button>
-      <button class="tab-btn" id="tabRegister">Create Account</button>
-    </div>
-
-    <!-- Login Form -->
-    <div id="loginSection">
-      <form id="loginForm">
-        <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" id="loginEmail" placeholder="name@company.com" required />
+<div class="split-layout">
+  <!-- Left 50%: Clean White Login & Demo Access -->
+  <main class="auth-panel">
+    <div class="auth-container">
+      <div class="brand-header">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
         </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="loginPassword" placeholder="••••••••" required />
-        </div>
-        <button type="submit" class="btn-submit">Sign In to Workspace →</button>
-        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); text-align: center;">
-  <p style="font-size: 13px; margin-bottom: 8px; opacity: 0.85;">Recruiter Quick Demo (Read-Only):</p>
-  <div style="display: flex; gap: 8px; justify-content: center;">
-    <button type="button" onclick="fillDemo('demo.hr@rk-crm.com', 'Demo@1234')" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #38bdf8; background: rgba(56,189,248,0.15); color: inherit; cursor: pointer; font-size: 13px;">
-      Fill HR Admin
-    </button>
-    <button type="button" onclick="fillDemo('demo.employee@rk-crm.com', 'Demo@1234')" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #34d399; background: rgba(52,211,153,0.15); color: inherit; cursor: pointer; font-size: 13px;">
-      Fill Employee
-    </button>
-  </div>
+        <span class="brand-name">RK-CRM</span>
+        <span class="brand-tag">Enterprise ERP</span>
+      </div>
+
+      <h1 class="auth-heading">Sign in to your workspace</h1>
+      <p class="auth-subheading">Access payroll operations, employee directories, attendance logs, and CRM pipelines.</p>
+
+      <div class="tab-switcher">
+        <button class="tab-btn active" id="tabLogin">Sign In</button>
+        <button class="tab-btn" id="tabRegister">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="loginSection">
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Work Email</label>
+            <input type="email" id="loginEmail" placeholder="name@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn-primary">Sign In to Workspace</button>
+
+          <div class="demo-box">
+            <div class="demo-label">Recruiter Quick Demo (Read-Only)</div>
+            <div class="demo-actions">
+              <button type="button" class="btn-demo" onclick="fillDemo('demo.hr@rk-crm.com', 'Demo@1234')">
+                Fill HR Admin
+              </button>
+              <button type="button" class="btn-demo" onclick="fillDemo('demo.employee@rk-crm.com', 'Demo@1234')">
+                Fill Employee
+              </button>
+            </div>
+            <p class="demo-note">Populates credentials for a 30-minute read-only sandbox session.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Register Form -->
+      <div id="registerSection" class="hidden">
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="registerRole">Account Role</label>
+            <select id="registerRole">
+              <option value="admin">HR / ERP Admin</option>
+              <option value="employee">Employee</option>
+            </select>
+          </div>
+          <div class="form-group hidden" id="empIdGroup">
+            <label for="registerEmployeeId">Employee ID</label>
+            <input type="text" id="registerEmployeeId" placeholder="e.g. EMP001" />
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Work Email</label>
+            <input type="email" id="registerEmail" placeholder="name@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input type="password" id="registerPassword" placeholder="Create password" required />
+          </div>
+          <button type="submit" class="btn-primary">Create Account</button>
+        </form>
+      </div>
+
+      <p id="message"></p>
+    </div>
+  </main>
+
+  <!-- Right 50%: Deep Slate Brand Panel -->
+  <aside class="brand-panel">
+    <div class="brand-panel-inner">
+      <span class="panel-eyebrow">Unified Workforce & CRM Platform</span>
+      <h2 class="panel-headline">Built for high-density HR, Payroll, and Operations teams.</h2>
+      <p class="panel-desc">RK-CRM consolidates employee records, automated salary runs, hardware inventory, and client pipelines into a single role-based system.</p>
+
+      <ul class="feature-list">
+        <li class="feature-item">
+          <div class="feature-bullet">01</div>
+          <div>
+            <div class="feature-title">Automated Payroll</div>
+            <div class="feature-text">Generate monthly payslips synced directly with attendance logs, automatic missed-day salary deductions, allowances, and net pay summaries.</div>
+          </div>
+        </li>
+        <li class="feature-item">
+          <div class="feature-bullet">02</div>
+          <div>
+            <div class="feature-title">RBAC Attendance & Operations</div>
+            <div class="feature-text">Strict JWT role separation between HR Admin command controls and Employee self-service punch clocks, leave workflows, and mail alerts.</div>
+          </div>
+        </li>
+        <li class="feature-item">
+          <div class="feature-bullet">03</div>
+          <div>
+            <div class="feature-title">Asset & Pipeline Tracking</div>
+            <div class="feature-text">Track assigned hardware serials, client project milestone checklists, departmental budgets, and CRM deal stages in real time.</div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="panel-footer">
+        <span>Node.js · Express · MongoDB · JWT</span>
+        <span>RK-CRM Enterprise</span>
+      </div>
+    </div>
+  </aside>
 </div>
-<script>
-  function fillDemo(email, pass) {
-    const emailInput = document.querySelector('input[type="email"], #email, #loginEmail');
-    const passInput = document.querySelector('input[type="password"], #password, #loginPassword');
-    if (emailInput) emailInput.value = email;
-    if (passInput) passInput.value = pass;
-  }
-       </script>
-      </form>
-    </div>
-
-    <!-- Register Form -->
-    <div id="registerSection" class="hidden">
-      <form id="registerForm">
-        <div class="form-group">
-          <label>Account Role</label>
-          <select id="registerRole">
-            <option value="admin">HR / ERP Admin</option>
-            <option value="employee">Employee</option>
-          </select>
-        </div>
-        <div class="form-group hidden" id="empIdGroup">
-          <label>Employee ID</label>
-          <input type="text" id="registerEmployeeId" placeholder="e.g. EMP001" />
-        </div>
-        <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" id="registerEmail" placeholder="name@company.com" required />
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="registerPassword" placeholder="Create password" required />
-        </div>
-        <button type="submit" class="btn-submit">Create Account →</button>
-      </form>
-    </div>
-
-    <p id="message"></p>
-  </div>
-</div>
 
 <script>
+function fillDemo(email, pass) {
+  var emailInput = document.querySelector('input[type="email"], #email, #loginEmail');
+  var passInput = document.querySelector('input[type="password"], #password, #loginPassword');
+  if (emailInput) emailInput.value = email;
+  if (passInput) passInput.value = pass;
+}
+
 var BASE_URL = 'https://rk-crm-21.onrender.com/api';
 
 try {
@@ -344,8 +584,9 @@ document.getElementById('loginForm').addEventListener('submit', function (e) {
   var password = document.getElementById('loginPassword').value;
 
   messageEl.textContent = 'Authenticating...';
-  messageEl.style.background = 'rgba(99, 102, 241, 0.2)';
-  messageEl.style.color = '#818cf8';
+  messageEl.style.background = '#eef2ff';
+  messageEl.style.color = '#4338ca';
+  messageEl.style.border = '1px solid #c7d2fe';
 
   function attemptLogin(retriesLeft) {
     fetch(BASE_URL + '/login', {
@@ -367,8 +608,9 @@ document.getElementById('loginForm').addEventListener('submit', function (e) {
           var targetPage = result.data.role === 'admin' ? 'hr.html' : 'employee-dashboard.html';
           window.location.href = targetPage;
         } else {
-          messageEl.style.background = 'rgba(239, 68, 68, 0.2)';
-          messageEl.style.color = '#f87171';
+          messageEl.style.background = '#fee2e2';
+          messageEl.style.color = '#991b1b';
+          messageEl.style.border = '1px solid #fecaca';
           messageEl.textContent = result.data.message || 'Login failed';
         }
       })
@@ -379,8 +621,9 @@ document.getElementById('loginForm').addEventListener('submit', function (e) {
           return;
         }
         console.error(err);
-        messageEl.style.background = 'rgba(239, 68, 68, 0.2)';
-        messageEl.style.color = '#f87171';
+        messageEl.style.background = '#fee2e2';
+        messageEl.style.color = '#991b1b';
+        messageEl.style.border = '1px solid #fecaca';
         messageEl.textContent = 'Server connection error.';
       });
   }
@@ -405,23 +648,26 @@ document.getElementById('registerForm').addEventListener('submit', function (e) 
     })
     .then(function (result) {
       if (result.ok) {
-        messageEl.style.background = 'rgba(34, 197, 94, 0.2)';
-        messageEl.style.color = '#4ade80';
+        messageEl.style.background = '#dcfce7';
+        messageEl.style.color = '#166534';
+        messageEl.style.border = '1px solid #bbf7d0';
         messageEl.textContent = 'Account created! Switching to Sign In...';
         document.getElementById('registerForm').reset();
         setTimeout(function() {
           tabLogin.click();
         }, 1500);
       } else {
-        messageEl.style.background = 'rgba(239, 68, 68, 0.2)';
-        messageEl.style.color = '#f87171';
+        messageEl.style.background = '#fee2e2';
+        messageEl.style.color = '#991b1b';
+        messageEl.style.border = '1px solid #fecaca';
         messageEl.textContent = result.data.message;
       }
     })
     .catch(function (err) {
       console.error(err);
-      messageEl.style.background = 'rgba(239, 68, 68, 0.2)';
-      messageEl.style.color = '#f87171';
+      messageEl.style.background = '#fee2e2';
+      messageEl.style.color = '#991b1b';
+      messageEl.style.border = '1px solid #fecaca';
       messageEl.textContent = 'Server connection error.';
     });
 });
