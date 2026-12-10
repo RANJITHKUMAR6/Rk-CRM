@@ -43,6 +43,7 @@ async function connectDB() {
   try {
     await mongoose.connect(MONGO_URI, { serverSelectionTimeoutMS: 5000 });
     console.log("MongoDB connected to primary database URI");
+    await require("./demoSeed")({ User, Employee, Department, Project, Asset, Attendance, Payslip, LeaveRequest, Deal, Mail });
   } catch (err) {
     console.warn("Primary MongoDB connection error:", err.message);
     try {
@@ -51,11 +52,13 @@ async function connectDB() {
       const uri = mongoServer.getUri();
       await mongoose.connect(uri);
       console.log("MongoDB connected using local in-memory fallback database:", uri);
+      await require("./demoSeed")({ User, Employee, Department, Project, Asset, Attendance, Payslip, LeaveRequest, Deal, Mail });
     } catch (fallbackErr) {
       console.error("Fallback MongoDB connection error:", fallbackErr.message);
     }
   }
 }
+
 connectDB();
 
 // ---- Employee schema/model ----
@@ -1268,6 +1271,7 @@ app.delete("/api/mail/:id", authenticateToken, async (req, res) => {
   }
 });
 
+connectDB();
+
 const PORT = process.env.PORT || 5002;
-require("./demoSeed")({ User, Employee, Department, Project, Asset, Attendance, Payslip, LeaveRequest, Deal, Mail });
-app.listen(PORT, () => console.log(`HR server running on port ${PORT}`));
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
